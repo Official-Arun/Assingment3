@@ -6,7 +6,7 @@ import Text from '@components/Text';
 import useLocalize from '@hooks/useLocalize';
 import useResponsiveLayout from '@hooks/useResponsiveLayout';
 import useThemeStyles from '@hooks/useThemeStyles';
-import * as CurrencyUtils from '@libs/CurrencyUtils';
+import {convertToDisplayString} from '@libs/CurrencyUtils';
 import type {GroupedTransactions} from '@src/types/onyx';
 
 type MoneyRequestReportGroupHeaderProps = {
@@ -29,14 +29,7 @@ type MoneyRequestReportGroupHeaderProps = {
     style?: StyleProp<ViewStyle>;
 };
 
-function MoneyRequestReportGroupHeader({
-    group,
-    currency,
-    isSelected = false,
-    isIndeterminate = false,
-    onToggleSelection,
-    style,
-}: MoneyRequestReportGroupHeaderProps) {
+function MoneyRequestReportGroupHeader({group, currency, isSelected = false, isIndeterminate = false, onToggleSelection, style}: MoneyRequestReportGroupHeaderProps) {
     const styles = useThemeStyles();
     const {translate} = useLocalize();
     const {shouldUseNarrowLayout} = useResponsiveLayout();
@@ -45,7 +38,7 @@ function MoneyRequestReportGroupHeader({
     // Mobile: 16px padding, 44px min height (for touch target)
     const containerStyle = shouldUseNarrowLayout ? styles.reportLayoutGroupHeaderMobile : styles.reportLayoutGroupHeaderDesktop;
 
-    const formattedAmount = CurrencyUtils.convertToDisplayString(Math.abs(group.totalAmount), currency);
+    const formattedAmount = convertToDisplayString(Math.abs(group.totalAmount), currency);
 
     return (
         <View style={[containerStyle, style]}>

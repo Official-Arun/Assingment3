@@ -3,9 +3,9 @@ import CONST from '@src/CONST';
 import type {GroupedTransactions, ReportLayoutGroupBy} from '@src/types/onyx';
 import type Report from '@src/types/onyx/Report';
 import type Transaction from '@src/types/onyx/Transaction';
-import * as CurrencyUtils from './CurrencyUtils';
-import * as Localize from './Localize';
-import * as TransactionUtils from './TransactionUtils';
+import {convertToDisplayString} from './CurrencyUtils';
+import {translateLocal} from './Localize';
+import {getAmount, getCategory, getTag} from './TransactionUtils';
 
 /**
  * Determines if the report layout option should be shown
@@ -28,7 +28,7 @@ function groupTransactionsByCategory(transactions: Transaction[], report: OnyxEn
 
     // Group transactions by category
     transactions.forEach((transaction) => {
-        const category = TransactionUtils.getCategory(transaction);
+        const category = getCategory(transaction);
         const categoryKey = category || '';
 
         if (!groups.has(categoryKey)) {
@@ -40,11 +40,11 @@ function groupTransactionsByCategory(transactions: Transaction[], report: OnyxEn
     // Convert to GroupedTransactions array
     const result: GroupedTransactions[] = [];
     groups.forEach((transactionList, categoryKey) => {
-        const displayName = categoryKey || Localize.translateLocal('search.noCategory');
+        const displayName = categoryKey || translateLocal('search.noCategory');
 
         // Calculate total amount for the group
         const totalAmount = transactionList.reduce((sum, transaction) => {
-            const amount = TransactionUtils.getAmount(transaction, report.reportID !== transaction.reportID);
+            const amount = getAmount(transaction, report.reportID !== transaction.reportID);
             return sum + amount;
         }, 0);
 
@@ -74,7 +74,7 @@ function groupTransactionsByTag(transactions: Transaction[], report: OnyxEntry<R
 
     // Group transactions by tag
     transactions.forEach((transaction) => {
-        const tag = TransactionUtils.getTag(transaction);
+        const tag = getTag(transaction);
         const tagKey = tag || '';
 
         if (!groups.has(tagKey)) {
@@ -86,11 +86,11 @@ function groupTransactionsByTag(transactions: Transaction[], report: OnyxEntry<R
     // Convert to GroupedTransactions array
     const result: GroupedTransactions[] = [];
     groups.forEach((transactionList, tagKey) => {
-        const displayName = tagKey || Localize.translateLocal('search.noTag');
+        const displayName = tagKey || translateLocal('search.noTag');
 
         // Calculate total amount for the group
         const totalAmount = transactionList.reduce((sum, transaction) => {
-            const amount = TransactionUtils.getAmount(transaction, report.reportID !== transaction.reportID);
+            const amount = getAmount(transaction, report.reportID !== transaction.reportID);
             return sum + amount;
         }, 0);
 
@@ -117,7 +117,7 @@ function calculateGroupTotal(transactions: Transaction[], report: OnyxEntry<Repo
     }
 
     return transactions.reduce((sum, transaction) => {
-        const amount = TransactionUtils.getAmount(transaction, report.reportID !== transaction.reportID);
+        const amount = getAmount(transaction, report.reportID !== transaction.reportID);
         return sum + amount;
     }, 0);
 }
@@ -151,7 +151,7 @@ function formatGroupHeader(groupName: string, totalAmount: number, currency: str
         return groupName;
     }
 
-    const formattedAmount = CurrencyUtils.convertToDisplayString(Math.abs(totalAmount), currency);
+    const formattedAmount = convertToDisplayString(Math.abs(totalAmount), currency);
     return `${groupName} - ${formattedAmount}`;
 }
 

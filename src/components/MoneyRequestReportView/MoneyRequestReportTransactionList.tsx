@@ -147,7 +147,7 @@ function MoneyRequestReportTransactionList({
     const {markReportIDAsExpense} = useContext(WideRHPContext);
     const [isModalVisible, setIsModalVisible] = useState(false);
     const [selectedTransactionID, setSelectedTransactionID] = useState<string>('');
-    const [reportLayoutGroupBy] = useOnyx(ONYXKEYS.NVP_REPORT_LAYOUT_GROUP_BY);
+    const [reportLayoutGroupBy] = useOnyx(ONYXKEYS.NVP_REPORT_LAYOUT_GROUP_BY, {canBeMissing: true});
 
     const {totalDisplaySpend, nonReimbursableSpend, reimbursableSpend} = getMoneyRequestSpendBreakdown(report);
     const formattedOutOfPocketAmount = convertToDisplayString(reimbursableSpend, report?.currency);
@@ -284,7 +284,6 @@ function MoneyRequestReportTransactionList({
         // Default to grouping by category
         return groupTransactionsByCategory(sortedTransactions, report);
     }, [sortedTransactions, currentGroupBy, report]);
-
 
     const columnsToShow = useMemo(() => {
         const columns = getColumnsToShow(session?.accountID, transactions, true);
@@ -450,27 +449,27 @@ function MoneyRequestReportTransactionList({
                                 onToggleSelection={() => toggleGroupSelection(group.transactions)}
                             />
                             {groupTransactionsWithHighlight.map((transaction) => {
-                                    return (
-                                        <MoneyRequestReportTransactionItem
-                                            key={transaction.transactionID}
-                                            transaction={transaction}
-                                            violations={filteredViolations?.[`${ONYXKEYS.COLLECTION.TRANSACTION_VIOLATIONS}${transaction.transactionID}`]}
-                                            columns={columnsToShow}
-                                            report={report}
-                                            isSelectionModeEnabled={isMobileSelectionModeEnabled}
-                                            toggleTransaction={toggleTransaction}
-                                            isSelected={isTransactionSelected(transaction.transactionID)}
-                                            handleOnPress={handleOnPress}
-                                            handleLongPress={handleLongPress}
-                                            dateColumnSize={dateColumnSize}
-                                            amountColumnSize={amountColumnSize}
-                                            taxAmountColumnSize={taxAmountColumnSize}
-                                            // if we add few new transactions, then we need to scroll to the first one
-                                            scrollToNewTransaction={transaction.transactionID === newTransactions?.at(0)?.transactionID ? scrollToNewTransaction : undefined}
-                                            forwardedFSClass={transactionItemFSClass}
-                                        />
-                                    );
-                                })}
+                                return (
+                                    <MoneyRequestReportTransactionItem
+                                        key={transaction.transactionID}
+                                        transaction={transaction}
+                                        violations={filteredViolations?.[`${ONYXKEYS.COLLECTION.TRANSACTION_VIOLATIONS}${transaction.transactionID}`]}
+                                        columns={columnsToShow}
+                                        report={report}
+                                        isSelectionModeEnabled={isMobileSelectionModeEnabled}
+                                        toggleTransaction={toggleTransaction}
+                                        isSelected={isTransactionSelected(transaction.transactionID)}
+                                        handleOnPress={handleOnPress}
+                                        handleLongPress={handleLongPress}
+                                        dateColumnSize={dateColumnSize}
+                                        amountColumnSize={amountColumnSize}
+                                        taxAmountColumnSize={taxAmountColumnSize}
+                                        // if we add few new transactions, then we need to scroll to the first one
+                                        scrollToNewTransaction={transaction.transactionID === newTransactions?.at(0)?.transactionID ? scrollToNewTransaction : undefined}
+                                        forwardedFSClass={transactionItemFSClass}
+                                    />
+                                );
+                            })}
                         </View>
                     );
                 })}

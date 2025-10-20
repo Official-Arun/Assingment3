@@ -9,8 +9,7 @@ import useLocalize from '@hooks/useLocalize';
 import useOnyx from '@hooks/useOnyx';
 import useResponsiveLayout from '@hooks/useResponsiveLayout';
 import useThemeStyles from '@hooks/useThemeStyles';
-import * as ReportLayout from '@libs/actions/ReportLayout';
-import {getReportLayoutGroupBy} from '@libs/actions/ReportLayout';
+import {getReportLayoutGroupBy, setReportLayoutGroupBy} from '@libs/actions/ReportLayout';
 import Navigation from '@libs/Navigation/Navigation';
 import type {PlatformStackScreenProps} from '@libs/Navigation/PlatformStackNavigation/types';
 import type {ReportSettingsNavigatorParamList} from '@libs/Navigation/types';
@@ -29,7 +28,7 @@ function ReportLayoutPage({route}: ReportLayoutPageProps) {
     const styles = useThemeStyles();
     const {translate} = useLocalize();
     const {shouldUseNarrowLayout} = useResponsiveLayout();
-    const [reportLayoutGroupByNVP] = useOnyx(ONYXKEYS.NVP_REPORT_LAYOUT_GROUP_BY);
+    const [reportLayoutGroupByNVP] = useOnyx(ONYXKEYS.NVP_REPORT_LAYOUT_GROUP_BY, {canBeMissing: true});
 
     const {reportID} = route.params;
     const currentGroupBy = getReportLayoutGroupBy(reportLayoutGroupByNVP);
@@ -40,7 +39,7 @@ function ReportLayoutPage({route}: ReportLayoutPageProps) {
                 Navigation.dismissModal();
                 return;
             }
-            ReportLayout.setReportLayoutGroupBy(item.value, reportLayoutGroupByNVP);
+            setReportLayoutGroupBy(item.value, reportLayoutGroupByNVP);
             Navigation.dismissModal();
         },
         [currentGroupBy, reportLayoutGroupByNVP],
