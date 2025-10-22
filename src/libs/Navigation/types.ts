@@ -1259,6 +1259,9 @@ type ReportSettingsNavigatorParamList = {
         reportID: string;
         backTo?: Routes;
     };
+    [SCREENS.REPORT_SETTINGS.REPORT_LAYOUT]: {
+        reportID: string;
+    };
 };
 
 type ReportDescriptionNavigatorParamList = {

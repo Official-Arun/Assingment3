@@ -4210,6 +4210,25 @@ const staticStyles = (theme: ThemeColors) =>
             alignItems: 'center',
         },
 
+        reportLayoutGroupHeaderDesktop: {
+            paddingHorizontal: 12,
+            paddingVertical: 12,
+            backgroundColor: theme.appBG,
+        },
+
+        reportLayoutGroupHeaderMobile: {
+            paddingHorizontal: 16,
+            minHeight: 44,
+            paddingVertical: 12,
+            backgroundColor: theme.appBG,
+        },
+
+        reportLayoutGroupHeaderText: {
+            ...FontUtils.fontFamily.platform.EXP_NEUE_BOLD,
+            fontSize: variables.fontSizeMedium,
+            color: theme.text,
+        },
+
         reportActionItemImageBorder: {
             borderRightWidth: 4,
             borderColor: theme.cardBG,
