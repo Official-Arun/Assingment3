@@ -601,9 +601,9 @@ type SubmittedToVacationDelegateParams = {submittedToName: string; vacationDeleg
 
 type RoleNamesParams = {role: string};
 
-type AssignCardParams = {
+type ChooseCardForParams = {
     assignee: string;
-    feed: string;
+    letUsKnowLink: string;
 };
 
 type SpreadSheetColumnParams = {
@@ -1158,7 +1158,6 @@ export type {
     DisconnectTitleParams,
     CharacterLengthLimitParams,
     OptionalParam,
-    AssignCardParams,
     ImportedTypesParams,
     WorkspaceYouMayJoin,
     WorkspaceMemberList,
@@ -1253,4 +1252,5 @@ export type {
     ErrorODIntegrationParams,
     DisconnectYourBankAccountParams,
     MergeAccountIntoParams,
+    ChooseCardForParams,
 };
