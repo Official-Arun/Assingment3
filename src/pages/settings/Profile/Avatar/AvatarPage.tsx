@@ -117,6 +117,7 @@ function ProfileAvatar() {
             avatar: currentUserPersonalDetails?.avatar,
             fallbackIcon: currentUserPersonalDetails?.fallbackIcon,
             accountID: currentUserPersonalDetails?.accountID,
+            email: currentUserPersonalDetails?.email,
         });
         setSelected(undefined);
         setImageData({...EMPTY_FILE});
