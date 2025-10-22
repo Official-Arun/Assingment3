@@ -2758,12 +2758,60 @@ describe('SearchUIUtils', () => {
         const hash = 12345;
         const backTo = '/search/all';
 
+        beforeEach(() => {
+            jest.clearAllMocks();
+        });
+
         test('Should create transaction thread report and navigate to it', () => {
             (createTransactionThreadReport as jest.Mock).mockReturnValue(threadReport);
 
             SearchUIUtils.createAndOpenSearchTransactionThread(transactionListItem, iouReportAction, hash, backTo);
 
-            expect(createTransactionThreadReport).toHaveBeenCalledWith(report1, iouReportAction);
+            // When iouReportAction exists, transaction and violations should be undefined
+            expect(createTransactionThreadReport).toHaveBeenCalledWith(report1, iouReportAction, undefined, undefined);
+            expect(updateSearchResultsWithTransactionThreadReportID).toHaveBeenCalledWith(hash, transactionID, threadReportID);
+            expect(Navigation.navigate).toHaveBeenCalledWith(ROUTES.SEARCH_REPORT.getRoute({reportID: threadReportID, backTo}));
+        });
+
+        test('Should create IOU report action and transaction thread then navigate to it', () => {
+            (createTransactionThreadReport as jest.Mock).mockReturnValue(threadReport);
+
+            SearchUIUtils.createAndOpenSearchTransactionThread(transactionListItem, undefined, hash, backTo);
+
+            // When iouReportAction is undefined, should pass transaction and violations
+            // Extract the transaction by removing UI-specific and search-specific fields
+            const {
+                keyForList,
+                action,
+                allActions,
+                report,
+                from,
+                to,
+                formattedFrom,
+                formattedTo,
+                formattedTotal,
+                formattedMerchant,
+                date,
+                shouldShowMerchant,
+                shouldShowYear,
+                isAmountColumnWide,
+                isTaxAmountColumnWide,
+                violations,
+                hash: itemHash,
+                moneyRequestReportActionID,
+                canDelete,
+                canHold,
+                canUnhold,
+                reportType,
+                convertedAmount,
+                convertedCurrency,
+                ...expectedTransaction
+            } = transactionListItem;
+
+            // "0" is treated as empty string for reportActionID
+            const expectedReportActionID = moneyRequestReportActionID === '0' ? '' : moneyRequestReportActionID;
+
+            expect(createTransactionThreadReport).toHaveBeenCalledWith(report1, {reportActionID: expectedReportActionID}, expect.objectContaining(expectedTransaction), violations);
             expect(updateSearchResultsWithTransactionThreadReportID).toHaveBeenCalledWith(hash, transactionID, threadReportID);
             expect(Navigation.navigate).toHaveBeenCalledWith(ROUTES.SEARCH_REPORT.getRoute({reportID: threadReportID, backTo}));
         });
